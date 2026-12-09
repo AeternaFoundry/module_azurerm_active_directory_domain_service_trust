@@ -11,5 +11,15 @@ resource "azurerm_active_directory_domain_service_trust" "active_directory_domai
   password               = each.value.password != null ? each.value.password : try(data.azurerm_key_vault_secret.password[each.key].value, null)
   trusted_domain_dns_ips = each.value.trusted_domain_dns_ips
   trusted_domain_fqdn    = each.value.trusted_domain_fqdn
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
