@@ -43,6 +43,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.active_directory_domain_service_trusts : (
+        (v.password_key_vault_id == null) == (v.password_key_vault_secret_name == null)
+      )
+    ])
+    error_message = "must set both password_key_vault_id and password_key_vault_secret_name, or neither"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.active_directory_domain_service_trusts : (
         length(v.name) > 0
       )
     ])
